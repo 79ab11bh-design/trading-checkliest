@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>Trading Checklist</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.8;
+      direction: rtl;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #222;
+      margin-bottom: 20px;
+    }
+    h2 {
+      color: #0056b3;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+      margin-top: 20px;
+    }
+    .section {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 8px 0;
+    }
+    input[type="checkbox"] {
+      margin-left: 8px;
+    }
+    .bar {
+      height: 6px;
+      background: #e9eef5;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 10px 0 20px;
+    }
+    .prog {
+      height: 100%;
+      width: 0;
+      background: #00b894;
+      transition: width .3s;
+    }
+    button {
+      background: #0056b3;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    button:active {
+      transform: scale(.98);
+    }
+  </style>
+</head>
+<body>
+  <h1>چک‌لیست ترید روزانه</h1>
+  <button onclick="resetChecks()">پاک‌سازی تیک‌ها</button>
+  <div class="bar"><div id="prog" class="prog"></div></div>
+
+  <div class="section">
+    <h2>۱. قبل از شروع ترید</h2>
+    <ul>
+      <li><input type="checkbox" class="c"> خواب کافی داشتم؟</li>
+      <li><input type="checkbox" class="c"> احساساتم آرومه و عجله ندارم؟</li>
+      <li><input type="checkbox" class="c"> اخبار مهم چک شد؟</li>
+      <li><input type="checkbox" class="c"> هدف امروز: اجرای پلن، نه گرفتن سود</li>
+      <li><input type="checkbox" class="c"> تایم‌فریم‌ها و چارت تمیزه؟</li>
+      <li><input type="checkbox" class="c"> زمان: بین 7:30 تا 12 یا بعدازظهر نیویورک تا قبل 12</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>۲. تایم‌فریم‌های مورد استفاده</h2>
+    <ul>
+      <li><input type="checkbox" class="c"> HTF: 4H / 1H</li>
+      <li><input type="checkbox" class="c"> LTF: 15m برای جهت کلی و EPA</li>
+      <li><input type="checkbox" class="c"> 5m: برای MSU POI</li>
+      <li><input type="checkbox" class="c"> 1m: برای تایید ورود</li>
+      <li><input type="checkbox" class="c"> همه تایم‌فریم‌ها آماده بررسی هستن؟</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>۳. جهت روزانه (Bias)</h2>
+    <ul>
+      <li><input type="checkbox" class="c"> سطح HTF IPA مشخص شد؟</li>
+      <li><input type="checkbox" class="c"> سطح LTF IPA مشخص شد؟</li>
+      <li><input type="checkbox" class="c"> TOM تشکیل شده؟</li>
+      <li><input type="checkbox" class="c"> MSU POI احتمالی وجود دارد؟</li>
+      <li><input type="checkbox" class="c"> BOS یا S/L swept رخ داده؟</li>
+      <li><input type="checkbox" class="c"> ساختار به سمت EPA یا IDM جهت گرفته؟</li>
+      <li><input type="checkbox" class="c"> جهت امروز افزایش است یا کاهش؟</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>۴. تاییدیه‌های ورود</h2>
+    <ul>
+      <li><input type="checkbox" class="c"> HTF ساختار به سمت معامله‌ست</li>
+      <li><input type="checkbox" class="c"> نقدینگی HTF یا ساختار قابل هدف موجوده</li>
+      <li><input type="checkbox" class="c"> MSU POI در LTF مشخصه</li>
+      <li><input type="checkbox" class="c"> EPA تایید شده؟</li>
+      <li><input type="checkbox" class="c"> روند واضح (increase یا decline)</li>
+      <li><input type="checkbox" class="c"> تایید ورود در 1m انجام شد؟</li>
+      <li><input type="checkbox" class="c"> ورود فقط بعد از تأیید، نه پیش‌بینی</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>۵. مدیریت ریسک</h2>
+    <ul>
+      <li><input type="checkbox" class="c"> حجم معامله طبق مدیریت سرمایه؟</li>
+      <li><input type="checkbox" class="c"> استاپ‌لاس پشت ساختار و منطقیه؟</li>
+      <li><input type="checkbox" class="c"> استاپ بعد ورود جابه‌جا نمی‌شود مگر طبق قانون؟</li>
+      <li><input type="checkbox" class="c"> تعداد معاملات مجاز روزانه: حداکثر 2</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>۶. مدیریت معامله</h2>
+    <ul>
+      <li><input type="checkbox" class="c"> BE فقط وقتی قیمت به EPA یا اولین ساختار رسید</li>
+      <li><input type="checkbox" class="c"> بدون احساس: نه بستن زودهنگام، نه نگه‌داشتن بی‌منطق</li>
+      <li><input type="checkbox" class="c"> تارگت‌ها مشخص؟ (TP1 / TP2 یا Partial؟)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>۷. پایان معامله</h2>
+    <ul>
+      <li><input type="checkbox" class="c"> قوانین رعایت شد؟ از ۱۰ امتیاز بده</li>
+      <li><input type="checkbox" class="c"> علت ورود درست بود یا احساسی؟</li>
+      <li><input type="checkbox" class="c"> اشتباه قابل اصلاح چی بود؟</li>
+      <li><input type="checkbox" class="c"> چیز درست و قابل تکرار چی بود؟</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>۸. توقف معامله</h2>
+    <ul>
+      <li><input type="checkbox" class="c"> ۲ استاپ پشت‌سرهم</li>
+      <li><input type="checkbox" class="c"> خستگی ذهنی یا عصبانیت</li>
+      <li><input type="checkbox" class="c"> احساس انتقام از بازار</li>
+      <li><input type="checkbox" class="c"> عدم تطابق ساختار با پلن</li>
+    </ul>
+  </div>
+
+  <script>
+    const boxes = [...document.querySelectorAll('.c')];
+    const prog = document.getElementById('prog');
+    function update() {
+      const total = boxes.length;
+      const checked = boxes.filter(b => b.checked).length;
+      prog.style.width = ((checked / total) * 100) + '%';
+    }
+    boxes.forEach(b => b.addEventListener('change', update));
+    function resetChecks() {
+      boxes.forEach(b => b.checked = false);
+      update();
+    }
+    update();
+  </script>
+</body>
+</html>
